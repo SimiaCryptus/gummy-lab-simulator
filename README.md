@@ -1,48 +1,30 @@
-# roblox-game-test
+# Gummy Lab Simulator
 
-Lean Roblox game repository configured for Google Antigravity + Rokit + Rojo + Luau LSP + Selene + StyLua + Lune.
+A 3D Roblox confectionery factory simulator built in strict vanilla Luau (`--!strict`). Mix unlockable flavors and molds, nail a live pouring minigame to boost batch quality, fulfill customer orders, and complete your Gummy Codex.
 
-## Toolchain
+- **Player Guide:** [`COGNOTIK.md`](./COGNOTIK.md)
+- **Repo & Toolchain Guide:** [`TOOLCHAIN.md`](./TOOLCHAIN.md) *(setup, `rojo serve`, Lune tests, `.rbxl` builds, and releasing)*
+- **Latest `.rbxl` Release:** [GitHub Releases](https://github.com/SimiaCryptus/gummy-lab-simulator/releases)
 
-All CLI tools are pinned in [`rokit.toml`](./rokit.toml). Install or sync them with:
+## Highlights
 
-```powershell
+- **3D Factory Floor (`src/server/FactoryBuilder.luau`, `GummyVisuals.luau`):** Interactive stations for selecting flavors, choosing molds, and showcasing crafted gummies.
+- **Timing Minigame & HUD (`src/client/GummyMinigame.luau`, `GummyHUD.luau`):** Responsive pouring meter that rewards skillful timing with higher payouts, buffs, and rarity rolls.
+- **Flavor Buffs & Gummy Codex (`src/shared/GummyCatalog.luau`, `GummyCrafting.luau`):** Unlockable flavors (`Speed`, `Jump`, `Luck`, `Value`, `Rainbow`) and molds tracked in a persistent discovery codex.
+- **Customer Order System & Persistence (`src/shared/OrderSystem.luau`, `src/server/DataPersistence.luau`):** Rotating orders for bonus rewards with server-authoritative player profiles.
+- **Headless Lune Test Suite (`tests/run.luau`):** Fast, deterministic unit tests covering catalog, crafting, orders, and player state.
+
+## Quick Start
+
+```bash
+# Install pinned Rokit tools (rojo, luau-lsp, selene, stylua, lune)
 rokit install
+
+# Validate formatting, lint, tests, and build
+./validate.sh
+
+# Live-sync with Roblox Studio
+rojo serve
 ```
 
-Included tools:
-- **Rojo** — builds `.rbxl` places and syncs files with Roblox Studio (`rojo serve`)
-- **Luau LSP** — strict Luau type checking (`luau-lsp analyze`)
-- **Selene** — Roblox-aware static analysis
-- **StyLua** — consistent Luau formatting
-- **Lune** — standalone Luau runtime for fast local unit tests
-- **Wally** — optional package manager (kept unused until external dependencies are needed)
-
-## Standard Commands
-
-| Script | Purpose |
-| ------ | ------- |
-| `.\scripts\check.ps1` | Run StyLua format check, Selene lint, Rojo sourcemap, and Luau LSP type check (pass `-DownloadTypes` once to fetch Roblox type definitions, or `-Fix` to auto-format) |
-| `.\scripts\test.ps1` | Run standalone Luau unit tests via Lune |
-| `.\scripts\build.ps1` | Generate `sourcemap.json` and build `build/game.rbxl` |
-| `.\scripts\publish.ps1 -ConfirmPublish` | Build and upload to Roblox Open Cloud (requires explicit confirmation and Open Cloud env vars) |
-| `rojo serve` | Live-sync `src/` into Roblox Studio for visual editing and playtesting |
-
-## Repository Layout
-
-```text
-.
-├── .agent/                 # Antigravity project skills
-├── AGENTS.md               # Always-on Antigravity project rules
-├── src/
-│   ├── client/             # StarterPlayerScripts (LocalScripts)
-│   ├── server/             # ServerScriptService (Server Scripts)
-│   └── shared/             # ReplicatedStorage.Shared (pure ModuleScripts)
-├── tests/                  # Lune unit tests
-├── scripts/                # Stable automation entry points
-├── default.project.json    # Rojo project mapping
-├── rokit.toml              # Pinned Roblox CLI toolchain
-├── stylua.toml             # StyLua formatting rules
-├── selene.toml             # Selene linter config
-└── .luaurc                 # Luau strict mode config
-```
+See [`TOOLCHAIN.md`](./TOOLCHAIN.md) for full Windows/Linux/macOS instructions, CI details, and Open Cloud publishing.
