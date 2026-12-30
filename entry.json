@@ -1,0 +1,15 @@
+{
+  "id": "gummy-lab-simulator",
+  "title": "Gummy Lab Simulator",
+  "description": "Run a vibrant 3D candy factory where you mix rare flavors, pour custom molds in an interactive timing minigame, fill customer orders, and complete your Gummy Codex.",
+  "tags": ["Simulation", "Sandbox"],
+  "category": "roblox-game",
+  "status": "playable",
+  "players": "1–8",
+  "readme": "COGNOTIK.md",
+  "author": "SimiaCryptus",
+  "order": 1,
+  "section": "games",
+  "icon": "GL",
+  "launchLabel": "Explore Gummy Lab"
+}
